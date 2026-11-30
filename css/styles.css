@@ -604,6 +604,11 @@ a.share { display: inline-block; text-decoration: none; }
 }
 .bs-adjust { margin: 0.15rem 0.15rem 0.35rem; min-width: 0; }
 .bs-adjust .half-label { margin: 0.15rem 0 0.25rem; }
+.bs-caption {
+  margin: 0.35rem 0 0;
+  color: var(--faint);
+  font-size: 0.78rem;
+}
 .bs-adjust .card-note { margin-bottom: 0.55rem; }
 .bs-control {
   display: grid;
