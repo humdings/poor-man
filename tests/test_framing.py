@@ -26,9 +26,6 @@ REQUIRED = [
     "Bitcoin is a pure expression of Western ideals: sound money, open competition, limits on power, and no taxation without consent.",
     "The founders would recognize it.",
     "The more you think about it, the more it feels like common sense. It's all been said before:",
-    "Your dollar loses half its value in about",
-    "That isn't an accident. A 2% inflation target is official policy, and you're told it's for your own good.",
-    "When centrally planned economies stumble, the bailout pulls wealth forward from future generations and erodes what every dollar buys.",
     "Occasionally the volatility flips and honesty proves to be the thing worth holding.",
     "Bitcoin's biggest risk is responsible governments.",
     "Don't forget to enjoy the journey.",
@@ -248,12 +245,14 @@ class FramingTests(unittest.TestCase):
         self.assertFalse(re.search(r"[A-Za-z]", re.sub(r"<[^>]+>", "", after_journey)))
         axiom_section = self.page.split("<h2>The axiom</h2>", 1)[1].split("<h2>", 1)[0]
         self.assertIn(axiom, axiom_section)
-        self.assertLess(self.page.index('id="half-lead"'), self.page.index('id="chart-halflife"'))
-        lead = self.page.split('id="half-lead"', 1)[1].split("</p>", 1)[0]
-        self.assertIn('id="half-years"', lead)
+        card = self.page.split("<h2>Dollar Half-Life</h2>", 1)[1].split('id="chart-halflife"', 1)[0]
+        self.assertIn("How long it takes inflation to cut the dollar's purchasing power in half.", card)
+        self.assertNotIn('id="half-lead"', self.page)
+        self.assertNotIn('id="half-years"', self.page)
+        self.assertNotIn("Your dollar loses half its value in about", self.page)
         app = (ROOT / "js" / "app.js").read_text(encoding="utf-8")
-        self.assertIn('getElementById("half-years")', app)
-        self.assertIn("yearsLabel(last.years)", app)
+        self.assertNotIn('getElementById("half-years")', app)
+        self.assertIn("yearsLabel(shareHalfYears)", app)
 
     def test_the_quotes_open_on_the_sites_own_line(self):
         section = self.page.split('id="quotes-title"', 1)[1].split('id="quote-strip"', 1)[0]

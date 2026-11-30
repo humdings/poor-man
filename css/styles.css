@@ -131,22 +131,6 @@ h1.banner {
   letter-spacing: -0.02em;
 }
 
-.half-lead {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  margin: 0.15rem 0.35rem 0.85rem;
-  max-width: 38rem;
-  color: var(--ink);
-  font-family: Fraunces, Georgia, serif;
-  font-weight: 560;
-  font-size: clamp(1.35rem, 2.6vw, 1.8rem);
-  line-height: 1.28;
-  letter-spacing: -0.02em;
-}
-.half-lead p { margin: 0; }
-.half-lead span { font-variant-numeric: tabular-nums; }
-
 .axiom {
   margin: 0.85rem 0 0;
   color: var(--ink);
@@ -630,11 +614,6 @@ a.share { display: inline-block; text-decoration: none; }
 }
 .bs-adjust { margin: 0.15rem 0.15rem 0.35rem; min-width: 0; }
 .bs-adjust .half-label { margin: 0.15rem 0 0.25rem; }
-.bs-caption {
-  margin: 0.35rem 0 0;
-  color: var(--faint);
-  font-size: 0.78rem;
-}
 .bs-adjust .card-note { margin-bottom: 0.55rem; }
 .bs-control {
   display: grid;
