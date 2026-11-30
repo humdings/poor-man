@@ -312,7 +312,7 @@ class HalfLifeTests(unittest.TestCase):
             self.assertIn("ln(2)", text)
             self.assertIn("35.0", text)
             self.assertIn("10.2", text)
-            self.assertIn("CPIAUCSL", text)
+        self.assertIn("CPIAUCSL", readme)
         self.assertIn('id="chart-halflife"', page)
 
     def test_perry_gaps_are_the_hand_checked_values(self):
@@ -371,16 +371,20 @@ class HalfLifeTests(unittest.TestCase):
     def test_the_adjuster_is_labeled_as_an_assumption(self):
         page = (ROOT / "index.html").read_text(encoding="utf-8")
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn("Bullshit adjuster", readme)
+        self.assertIn("illustrative assumptions, not measured real inflation", readme)
+        self.assertNotIn("Bullshit adjuster", page)
+        self.assertNotIn("Adds a bullshit gap", page)
+        self.assertNotIn("illustrative assumptions, not measured real inflation", page)
+        self.assertNotIn("Before 1947 the line is", page)
         for text in (page, readme):
-            self.assertIn("Bullshit adjuster", text)
-            self.assertIn("illustrative assumptions, not measured real inflation", text)
             self.assertIn("Mark J. Perry, BLS data", text)
             self.assertIn("Jan. 2000-June 2026", text)
         self.assertIn('id="bs-gap"', page)
         self.assertIn('id="bs-gap-num"', page)
-        half = page[page.find("Dollar half-life"):page.find("Days at a fixed bitcoin price")]
+        half = page[page.find("Dollar Half-Life"):page.find("Days at a fixed bitcoin price")]
         self.assertNotIn("aei.org", half)
-        self.assertNotIn("<img", page[page.find("Bullshit adjuster"):page.find("Years at a steady")])
+        self.assertNotIn("<img", half)
 
     def test_the_gap_applies_immediately(self):
         """A 5 percentage point gap changes the half-life with no checkbox."""
@@ -396,12 +400,10 @@ class HalfLifeTests(unittest.TestCase):
     def test_the_disclaimer_sits_under_the_slider(self):
         page = (ROOT / "index.html").read_text(encoding="utf-8")
         app = (ROOT / "js" / "app.js").read_text(encoding="utf-8")
-        adjuster = page[page.find("Bullshit adjuster"):page.find('id="bs-presets"')]
-        self.assertLess(adjuster.index('id="bs-gap"'), adjuster.index("bs-caption"))
-        self.assertIn(
-            '<p class="bs-caption">In the real world, you can\'t turn this bullshit off.</p>',
-            adjuster,
-        )
+        self.assertLess(page.index('id="bs-gap"'), page.index('id="bs-presets"'))
+        self.assertLess(page.index('id="bs-presets"'), page.index('id="chart-halflife"'))
+        self.assertNotIn("In the real world, you can't turn this bullshit off.", page)
+        self.assertNotIn("bs-caption", page)
         self.assertNotIn("Turn off the bullshit", page)
         self.assertNotIn('id="honest"', page)
         self.assertNotIn('id="ack"', page)

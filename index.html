@@ -431,11 +431,6 @@
     </section>
 
     <section class="card">
-      <div class="half-lead" id="half-lead">
-        <p>Your dollar loses half its value in about <span id="half-years">…</span> years.</p>
-        <p>That isn't an accident. A 2% inflation target is official policy, and you're told it's for your own good.</p>
-        <p>When centrally planned economies stumble, the bailout pulls wealth forward from future generations and erodes what every dollar buys.</p>
-      </div>
       <div class="card-head">
         <div>
           <h2>Dollar Half-Life</h2>
@@ -448,11 +443,7 @@
               <span class="half-formula-den">ln(1 + inflation)</span>
             </span>
           </p>
-          <div class="stack note-stack">
-            <p class="card-note">How long it takes inflation to cut the dollar's purchasing power in half.</p>
-            <p class="card-note">Before 1947 the line is <a href="https://fred.stlouisfed.org/series/CPIAUCNS">CPIAUCNS</a>, not seasonally adjusted. From 1947 it is trailing 12-month <a href="https://fred.stlouisfed.org/series/CPIAUCSL">CPIAUCSL</a>. A rate at or below zero leaves a gap. Log scale.</p>
-          </div>
-          <div class="stack note-stack" id="half-latest"></div>
+          <p class="card-note">How long it takes inflation to cut the dollar's purchasing power in half.</p>
         </div>
         <div class="share-row">
           <button type="button" class="share" id="share-half">Copy link</button>
@@ -460,18 +451,12 @@
         </div>
       </div>
       <div class="bs-adjust">
-        <p class="half-label">Bullshit adjuster</p>
-        <div class="stack note-stack" id="bs-assumption">
-          <p class="card-note">Adds a bullshit gap, in percentage points, to trailing CPI and plots that half-life beside the official CPI line.</p>
-          <p class="card-note">The gaps are illustrative assumptions, not measured real inflation.</p>
-        </div>
         <div class="bs-control">
           <label for="bs-gap">Gap</label>
-          <input type="range" id="bs-gap" min="-5" max="15" step="any" value="0" aria-describedby="bs-assumption">
+          <input type="range" id="bs-gap" min="-5" max="15" step="any" value="0">
           <input type="number" id="bs-gap-num" min="-5" max="15" step="any" value="0" inputmode="decimal" aria-label="Bullshit gap in percentage points">
           <span class="bs-unit">pp</span>
         </div>
-        <p class="bs-caption">In the real world, you can't turn this bullshit off.</p>
         <div class="bs-presets" id="bs-presets"></div>
         <p class="legend">
           <span><i class="swatch btc"></i> Official CPI</span>

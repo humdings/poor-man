@@ -558,8 +558,8 @@
         var next = clampGap(button.getAttribute("data-gap"));
         if (next == null) return;
         state.gap = next;
-        els.bsGap.value = String(state.gap);
-        els.bsGapNum.value = String(Math.round(state.gap * 10000) / 10000);
+        if (els.bsGap) els.bsGap.value = String(state.gap);
+        if (els.bsGapNum) els.bsGapNum.value = String(Math.round(state.gap * 10000) / 10000);
         render();
       });
     }
@@ -589,7 +589,6 @@
 
   function paintHalfLife() {
     var table = document.getElementById("half-table");
-    var latest = document.getElementById("half-latest");
     var cpi = data.deflators && data.deflators.cpi;
     if (table && !table.dataset.filled) {
       var html = "";
@@ -601,11 +600,8 @@
       table.dataset.filled = "1";
     }
     var wages = paintBullshit();
-    var yearsNode = document.getElementById("half-years");
     if (!cpi || !cpi.points) {
       shareHalfYears = null;
-      if (yearsNode) yearsNode.textContent = "\u2014";
-      if (latest) latest.textContent = "CPI is not in this snapshot.";
       return { official: [], gap: [], wages: [] };
     }
     var series = Pmb.trailingCpiHalfLife(cpi.points);
@@ -625,21 +621,6 @@
       if (series[i].years != null) { last = series[i]; break; }
     }
     shareHalfYears = last ? last.years : null;
-    if (yearsNode) yearsNode.textContent = last ? yearsLabel(last.years) : "\u2014";
-    if (latest) {
-      if (!last) setNotes(latest, ["The trailing 12-month CPI rate is not positive."]);
-      else {
-        var pct = (last.rate * 100).toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-        var adjustedYears = Pmb.halfLifeWithGap(last.rate, gapDecimal);
-        var adjustedLine = adjustedYears != null
-          ? yearsLabel(adjustedYears) + " years at CPI plus " + ppLabel(state.gap / 100) + " percentage points."
-          : "At CPI plus " + ppLabel(state.gap / 100) + " percentage points, the rate is not positive, so that half-life is a gap.";
-        setNotes(latest, [
-          "Latest print " + last.date + ": " + pct + "% over the prior twelve months, " + yearsLabel(last.years) + " years at official CPI.",
-          adjustedLine + " The gap is an illustrative assumption.",
-        ]);
-      }
-    }
     return {
       official: Pmb.toChartData(series, "years"),
       gap: Pmb.toChartData(adjusted, "years"),
@@ -775,12 +756,15 @@
       var next = clampGap(raw);
       if (next == null) return;
       state.gap = next;
-      if (fromSlider) els.bsGapNum.value = String(Math.round(state.gap * 100) / 100);
-      else els.bsGap.value = String(state.gap);
+      if (fromSlider) {
+        if (els.bsGapNum) els.bsGapNum.value = String(Math.round(state.gap * 100) / 100);
+      } else if (els.bsGap) {
+        els.bsGap.value = String(state.gap);
+      }
       render();
     }
-    els.bsGap.addEventListener("input", function () { applyGap(els.bsGap.value, true); });
-    els.bsGapNum.addEventListener("input", function () { applyGap(els.bsGapNum.value, false); });
+    if (els.bsGap) els.bsGap.addEventListener("input", function () { applyGap(els.bsGap.value, true); });
+    if (els.bsGapNum) els.bsGapNum.addEventListener("input", function () { applyGap(els.bsGapNum.value, false); });
   }
 
   function fail(message) {
