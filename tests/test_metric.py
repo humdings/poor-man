@@ -371,11 +371,10 @@ class HalfLifeTests(unittest.TestCase):
     def test_the_adjuster_is_labeled_as_an_assumption(self):
         page = (ROOT / "index.html").read_text(encoding="utf-8")
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        self.assertIn("Bullshit adjuster", readme)
-        self.assertIn("illustrative assumptions, not measured real inflation", readme)
-        self.assertNotIn("Bullshit adjuster", page)
-        self.assertNotIn("Adds a bullshit gap", page)
-        self.assertNotIn("illustrative assumptions, not measured real inflation", page)
+        for text in (page, readme):
+            self.assertIn("Bullshit adjuster", text)
+            self.assertIn("illustrative assumptions, not measured real inflation", text)
+        self.assertIn("Adds a bullshit gap, in percentage points, to trailing CPI and plots that half-life beside the official CPI line.", page)
         self.assertNotIn("Before 1947 the line is", page)
         for text in (page, readme):
             self.assertIn("Mark J. Perry, BLS data", text)
@@ -400,10 +399,13 @@ class HalfLifeTests(unittest.TestCase):
     def test_the_disclaimer_sits_under_the_slider(self):
         page = (ROOT / "index.html").read_text(encoding="utf-8")
         app = (ROOT / "js" / "app.js").read_text(encoding="utf-8")
-        self.assertLess(page.index('id="bs-gap"'), page.index('id="bs-presets"'))
+        adjuster = page[page.find("Bullshit adjuster"):page.find('id="bs-presets"')]
+        self.assertLess(adjuster.index('id="bs-gap"'), adjuster.index("bs-caption"))
         self.assertLess(page.index('id="bs-presets"'), page.index('id="chart-halflife"'))
-        self.assertNotIn("In the real world, you can't turn this bullshit off.", page)
-        self.assertNotIn("bs-caption", page)
+        self.assertIn(
+            '<p class="bs-caption">In the real world, you can\'t turn this bullshit off.</p>',
+            adjuster,
+        )
         self.assertNotIn("Turn off the bullshit", page)
         self.assertNotIn('id="honest"', page)
         self.assertNotIn('id="ack"', page)
