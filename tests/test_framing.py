@@ -245,7 +245,7 @@ class FramingTests(unittest.TestCase):
         self.assertFalse(re.search(r"[A-Za-z]", re.sub(r"<[^>]+>", "", after_journey)))
         axiom_section = self.page.split("<h2>The axiom</h2>", 1)[1].split("<h2>", 1)[0]
         self.assertIn(axiom, axiom_section)
-        card = self.page.split("<h2>Dollar Half-Life</h2>", 1)[1].split('id="chart-halflife"', 1)[0]
+        card = self.page.split('<h2 class="banner">Dollar Half-Life</h2>', 1)[1].split('id="chart-halflife"', 1)[0]
         self.assertIn("How long it takes inflation to cut the dollar's purchasing power in half.", card)
         self.assertNotIn('id="half-lead"', self.page)
         self.assertNotIn('id="half-years"', self.page)
