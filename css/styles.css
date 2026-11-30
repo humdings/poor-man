@@ -61,7 +61,7 @@ a:hover { color: var(--ink); }
 
 .top-note { margin: 0; color: var(--muted); font-size: 0.92rem; }
 
-h1.banner {
+.banner {
   margin: 1.1rem 0 0.35rem;
   max-width: 14em;
   color: var(--gold);
@@ -543,16 +543,6 @@ a.share { display: inline-block; text-decoration: none; }
 .card-head.with-legend .legend { flex: 1 0 100%; margin: 0.15rem 0 0; }
 
 .card h2 { margin: 0; font-size: 1.05rem; font-weight: 600; }
-.half-tagline {
-  margin: 0.5rem 0 0;
-  max-width: 40rem;
-  color: var(--ink);
-  font-family: Fraunces, Georgia, serif;
-  font-weight: 560;
-  font-size: 1.12rem;
-  line-height: 1.35;
-  letter-spacing: -0.02em;
-}
 .half-formula {
   display: flex;
   flex-wrap: wrap;
@@ -562,7 +552,7 @@ a.share { display: inline-block; text-decoration: none; }
   color: var(--ink);
   font-family: Fraunces, Georgia, serif;
   font-weight: 560;
-  font-size: 1.2rem;
+  font-size: clamp(1rem, 2vw, 1.3rem);
   line-height: 1.15;
   letter-spacing: -0.01em;
 }
