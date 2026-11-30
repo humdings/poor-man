@@ -438,9 +438,18 @@
       </div>
       <div class="card-head">
         <div>
-          <h2>Dollar half-life</h2>
+          <h2>Dollar Half-Life</h2>
+          <h3 class="half-tagline">"Inflation" is a decay rate with better PR. It's like shortening the inch every year and telling everyone they're getting taller.</h3>
+          <p class="half-formula" role="math" aria-label="half-life = ln 2 / ln(1 + inflation)">
+            <span class="half-formula-name">half-life</span>
+            <span class="half-formula-eq">=</span>
+            <span class="half-formula-frac">
+              <span class="half-formula-num">ln 2</span>
+              <span class="half-formula-den">ln(1 + inflation)</span>
+            </span>
+          </p>
           <div class="stack note-stack">
-            <p class="card-note">Years for the dollar to lose half its purchasing power. half-life = ln(2) / ln(1 + inflation). At 2% that is 35.0 years.</p>
+            <p class="card-note">How long it takes inflation to cut the dollar's purchasing power in half.</p>
             <p class="card-note">Before 1947 the line is <a href="https://fred.stlouisfed.org/series/CPIAUCNS">CPIAUCNS</a>, not seasonally adjusted. From 1947 it is trailing 12-month <a href="https://fred.stlouisfed.org/series/CPIAUCSL">CPIAUCSL</a>. A rate at or below zero leaves a gap. Log scale.</p>
           </div>
           <div class="stack note-stack" id="half-latest"></div>

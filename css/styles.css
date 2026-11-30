@@ -559,6 +559,44 @@ a.share { display: inline-block; text-decoration: none; }
 .card-head.with-legend .legend { flex: 1 0 100%; margin: 0.15rem 0 0; }
 
 .card h2 { margin: 0; font-size: 1.05rem; font-weight: 600; }
+.half-tagline {
+  margin: 0.5rem 0 0;
+  max-width: 40rem;
+  color: var(--ink);
+  font-family: Fraunces, Georgia, serif;
+  font-weight: 560;
+  font-size: 1.12rem;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+.half-formula {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.45rem;
+  margin: 0.75rem 0 0.55rem;
+  color: var(--ink);
+  font-family: Fraunces, Georgia, serif;
+  font-weight: 560;
+  font-size: 1.2rem;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.half-formula-frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  margin: 0 0.1rem;
+  text-align: center;
+}
+.half-formula-num,
+.half-formula-den {
+  display: block;
+  padding: 0.12rem 0.55rem;
+  white-space: nowrap;
+}
+.half-formula-num { border-bottom: 1.5px solid currentColor; padding-bottom: 0.16rem; }
+.half-formula-den { padding-top: 0.16rem; }
 .card-note { margin: 0.15rem 0 0; color: var(--muted); font-size: 0.88rem; }
 
 .log-toggle {
