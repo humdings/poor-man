@@ -35,6 +35,56 @@
     <p class="top-note">Days of monetary expansion equal to all of bitcoin.</p>
   </header>
   <main>
+    <h2 class="banner">Dollar Half-Life</h2>
+    <p class="subhead">"Inflation" is a decay rate with better PR. It's like shortening the inch every year and telling everyone they're getting taller.</p>
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <p class="half-formula" role="math" aria-label="half-life = ln 2 / ln(1 + inflation)">
+            <span class="half-formula-name">half-life</span>
+            <span class="half-formula-eq">=</span>
+            <span class="half-formula-frac">
+              <span class="half-formula-num">ln 2</span>
+              <span class="half-formula-den">ln(1 + inflation)</span>
+            </span>
+          </p>
+          <p class="card-note">How long it takes inflation to cut the dollar's purchasing power in half.</p>
+        </div>
+        <div class="share-row">
+          <button type="button" class="share" id="share-half">Copy link</button>
+          <a class="share" id="share-half-x" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener noreferrer">Post on X</a>
+        </div>
+      </div>
+      <div class="bs-adjust">
+        <p class="half-label">Bullshit adjuster</p>
+        <div class="stack note-stack" id="bs-assumption">
+          <p class="card-note">Adds a bullshit gap, in percentage points, to trailing CPI and plots that half-life beside the official CPI line.</p>
+          <p class="card-note">The gaps are illustrative assumptions, not measured real inflation.</p>
+        </div>
+        <div class="bs-control">
+          <label for="bs-gap">Gap</label>
+          <input type="range" id="bs-gap" min="-5" max="15" step="any" value="0" aria-describedby="bs-assumption">
+          <input type="number" id="bs-gap-num" min="-5" max="15" step="any" value="0" inputmode="decimal" aria-label="Bullshit gap in percentage points">
+          <span class="bs-unit">pp</span>
+        </div>
+        <p class="bs-caption">In the real world, you can't turn this bullshit off.</p>
+        <div class="bs-presets" id="bs-presets"></div>
+        <p class="legend">
+          <span><i class="swatch btc"></i> Official CPI</span>
+          <span><i class="swatch clay"></i> CPI + gap</span>
+          <span><i class="swatch money"></i> Wages</span>
+        </p>
+      </div>
+      <div class="chart" id="chart-halflife" role="img" aria-label="Dollar half-life at official trailing CPI, at CPI plus a bullshit gap, and a wages reference line"></div>
+      <div class="bs-table" id="bs-table"></div>
+      <div class="stack note-stack bs-credit">
+        <p class="card-note">Cumulative changes, Jan. 2000–June 2026, from the chart “Price changes (Jan. 2000-June 2026), Selected US Consumer Goods and Services, and Wages.” Mark J. Perry, BLS data.</p>
+        <p class="card-note">The chart image is not hosted here. Wages is a reference line, not a gap preset.</p>
+      </div>
+      <p class="half-label">Years at a steady inflation rate</p>
+      <div class="half-table" id="half-table"></div>
+    </section>
+
     <h1 class="banner">The Poor Man's Bailout</h1>
     <p class="subhead">To a bitcoiner, debasement is a slow-motion bailout.</p>
     <div class="stack banner-copy">
@@ -428,56 +478,6 @@
       </div>
       <div class="chart tall" id="chart-bailout" role="img" aria-label="History of the bailout day count"></div>
       <p class="chart-empty" id="empty-bailout" hidden></p>
-    </section>
-
-    <h2 class="banner">Dollar Half-Life</h2>
-    <p class="subhead">"Inflation" is a decay rate with better PR. It's like shortening the inch every year and telling everyone they're getting taller.</p>
-    <section class="card">
-      <div class="card-head">
-        <div>
-          <p class="half-formula" role="math" aria-label="half-life = ln 2 / ln(1 + inflation)">
-            <span class="half-formula-name">half-life</span>
-            <span class="half-formula-eq">=</span>
-            <span class="half-formula-frac">
-              <span class="half-formula-num">ln 2</span>
-              <span class="half-formula-den">ln(1 + inflation)</span>
-            </span>
-          </p>
-          <p class="card-note">How long it takes inflation to cut the dollar's purchasing power in half.</p>
-        </div>
-        <div class="share-row">
-          <button type="button" class="share" id="share-half">Copy link</button>
-          <a class="share" id="share-half-x" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener noreferrer">Post on X</a>
-        </div>
-      </div>
-      <div class="bs-adjust">
-        <p class="half-label">Bullshit adjuster</p>
-        <div class="stack note-stack" id="bs-assumption">
-          <p class="card-note">Adds a bullshit gap, in percentage points, to trailing CPI and plots that half-life beside the official CPI line.</p>
-          <p class="card-note">The gaps are illustrative assumptions, not measured real inflation.</p>
-        </div>
-        <div class="bs-control">
-          <label for="bs-gap">Gap</label>
-          <input type="range" id="bs-gap" min="-5" max="15" step="any" value="0" aria-describedby="bs-assumption">
-          <input type="number" id="bs-gap-num" min="-5" max="15" step="any" value="0" inputmode="decimal" aria-label="Bullshit gap in percentage points">
-          <span class="bs-unit">pp</span>
-        </div>
-        <p class="bs-caption">In the real world, you can't turn this bullshit off.</p>
-        <div class="bs-presets" id="bs-presets"></div>
-        <p class="legend">
-          <span><i class="swatch btc"></i> Official CPI</span>
-          <span><i class="swatch clay"></i> CPI + gap</span>
-          <span><i class="swatch money"></i> Wages</span>
-        </p>
-      </div>
-      <div class="chart" id="chart-halflife" role="img" aria-label="Dollar half-life at official trailing CPI, at CPI plus a bullshit gap, and a wages reference line"></div>
-      <div class="bs-table" id="bs-table"></div>
-      <div class="stack note-stack bs-credit">
-        <p class="card-note">Cumulative changes, Jan. 2000–June 2026, from the chart “Price changes (Jan. 2000-June 2026), Selected US Consumer Goods and Services, and Wages.” Mark J. Perry, BLS data.</p>
-        <p class="card-note">The chart image is not hosted here. Wages is a reference line, not a gap preset.</p>
-      </div>
-      <p class="half-label">Years at a steady inflation rate</p>
-      <div class="half-table" id="half-table"></div>
     </section>
 
     <aside class="callout below-chart">
