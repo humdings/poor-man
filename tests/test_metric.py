@@ -381,7 +381,11 @@ class HalfLifeTests(unittest.TestCase):
             self.assertIn("Jan. 2000-June 2026", text)
         self.assertIn('id="bs-gap"', page)
         self.assertIn('id="bs-gap-num"', page)
-        half = page[page.find("Dollar Half-Life"):page.find("Days at a fixed bitcoin price")]
+        start = page.find('<h2 class="banner">Dollar Half-Life</h2>')
+        end = page.find('<h1 class="banner">The Poor Man\'s Bailout</h1>')
+        self.assertGreater(start, 0)
+        self.assertLess(start, end)
+        half = page[start:end]
         self.assertNotIn("aei.org", half)
         self.assertNotIn("<img", half)
 
