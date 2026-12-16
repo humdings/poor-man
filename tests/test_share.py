@@ -43,9 +43,13 @@ class ShareCardTests(unittest.TestCase):
 
     def test_facts_are_the_default_m2_days_and_a_real_half_life(self):
         m2 = next(row for row in self.doc["headlines_default"] if row["id"] == "m2")
-        self.assertEqual(self.facts["state"], "expanding")
-        self.assertEqual(self.facts["days_label"], format_card_number(m2["days"]))
-        self.assertGreater(m2["days"], 0)
+        self.assertEqual(self.facts["state"], m2["state"])
+        self.assertEqual(self.facts["date"], m2["date"])
+        if m2["days"] is None:
+            self.assertIsNone(self.facts["days_label"])
+        else:
+            self.assertEqual(self.facts["days_label"], format_card_number(m2["days"]))
+            self.assertGreater(m2["days"], 0)
         self.assertIsNotNone(self.facts["half_label"])
         self.assertEqual(self.facts["half_label"], format_card_number(self.facts["half_life"]))
         self.assertGreater(self.facts["half_life"], 5)
@@ -99,6 +103,12 @@ class ShareCardTests(unittest.TestCase):
         workflow = (ROOT / ".github" / "workflows" / "pages.yml").read_text(encoding="utf-8")
         self.assertIn("data/og.png", workflow)
         self.assertIn("pillow", workflow)
+        # A refresh is tested again before it can be committed or deployed.
+        refresh = workflow.index("python scripts/fetch_data.py")
+        retest = workflow.index("python -m unittest discover -s tests -v", refresh)
+        commit = workflow.index('git commit -m "Update data snapshot"')
+        self.assertLess(refresh, retest)
+        self.assertLess(retest, commit)
 
 
 if __name__ == "__main__":
