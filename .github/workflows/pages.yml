@@ -34,6 +34,9 @@ jobs:
       - name: Refresh data
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: python scripts/fetch_data.py
+      - name: Unit tests after refresh
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: python -m unittest discover -s tests -v
       - name: Commit data snapshot
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: |

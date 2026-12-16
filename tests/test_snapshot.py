@@ -131,9 +131,15 @@ class SnapshotTests(unittest.TestCase):
     def test_latest_cpi_half_life_is_a_human_span(self):
         series = trailing_cpi_half_life(self.doc["deflators"]["cpi"]["points"])
         latest = next(row for row in reversed(series) if row["years"] is not None)
+        # A new print moves the tenth of a year. The check is the span.
         self.assertGreater(latest["years"], 5)
         self.assertLess(latest["years"], 80)
-        self.assertEqual(round(latest["years"], 1), 19.0)
+
+    def test_april_1957_cpi_half_life_rounds_to_nineteen_years(self):
+        # 27.93 against 26.93 a year earlier. A fixed month, not the latest print.
+        series = trailing_cpi_half_life(self.doc["deflators"]["cpi"]["points"])
+        row = next(item for item in series if item["date"] == "1957-04-01")
+        self.assertEqual(round(row["years"], 1), 19.0)
 
     def test_the_pace_line_starts_before_the_2008_crash(self):
         m2 = next(m for m in self.doc["measures"] if m["id"] == "m2")
