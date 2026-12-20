@@ -378,6 +378,17 @@ def measure_record(**kwargs):
     return dict(kwargs, start=points[0][0].isoformat(), end=points[-1][0].isoformat(), count=len(points), points=[[d.isoformat(), v] for d, v in points])
 
 
+def committed_deflator(key: str) -> list:
+    """Deflator points already in data/series.json, used when FRED does not respond."""
+    if not OUT.exists():
+        return []
+    doc = json.loads(OUT.read_text(encoding="utf-8"))
+    record = (doc.get("deflators") or {}).get(key) or {}
+    rows = [(date.fromisoformat(day), value) for day, value in record.get("points") or []]
+    rows.sort()
+    return rows
+
+
 def load_deflators() -> dict:
     """Nominal GDP and CPI, the two public deflators the page can subtract.
 
@@ -432,9 +443,16 @@ def load_deflators() -> dict:
         latest_high,
     ) in specs:
         rows = fred_csv(series_id)
+        from_committed = False
         if not rows:
-            raise SystemExit(
-                f"{series_id} is required for the normalization option and the FRED CSV endpoint did not respond."
+            rows = committed_deflator(key)
+            if not rows:
+                raise SystemExit(
+                    f"{series_id} is required for the normalization option and the FRED CSV endpoint did not respond."
+                )
+            from_committed = True
+            print(
+                f"  Using the committed {series_id} deflator: {rows[0][0]} → {rows[-1][0]} ({len(rows)} prints)"
             )
         if rows[0][0] > start_before:
             raise SystemExit(f"{series_id} starts too late ({rows[0][0]})")
@@ -442,8 +460,18 @@ def load_deflators() -> dict:
         if not latest_low <= latest <= latest_high:
             raise SystemExit(f"{series_id} latest value {latest} failed the unit check")
         extra = {}
-        if series_id == "CPIAUCSL":
+        if from_committed and key == "cpi":
+            # The committed CPI already carries CPIAUCNS before 1947; keep its splice metadata.
+            saved = json.loads(OUT.read_text(encoding="utf-8"))["deflators"]["cpi"]
+            extra = {k: saved[k] for k in ("history_fred_id", "history_url", "seasonal_from") if k in saved}
+            role = saved.get("role", role)
+        elif series_id == "CPIAUCSL":
             nsa = fred_csv("CPIAUCNS")
+            if not nsa and not from_committed:
+                # The committed CPI already carries CPIAUCNS before 1947.
+                nsa = committed_deflator("cpi") or None
+                if nsa:
+                    print(f"  Using committed CPI before {rows[0][0]} for the CPIAUCNS history")
             if nsa and nsa[0][0] < rows[0][0]:
                 early = [row for row in nsa if row[0] < rows[0][0]]
                 # Same 1982-84 index. Keep the seasonally adjusted print on the overlap.
